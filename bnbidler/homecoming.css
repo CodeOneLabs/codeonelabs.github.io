@@ -1,0 +1,44 @@
+#homecoming {
+  overflow: hidden;
+  border: 2px solid #28456b;
+  border-radius: 18px;
+  background: #fffdf4;
+  box-shadow: 0 5px 0 #bccee0;
+}
+.village-window {
+  position: relative;
+  height: clamp(265px, 36vw, 390px);
+  overflow: hidden;
+  background: #a3cf70 url('./assets/homecoming/arrival.webp') center / cover;
+  border-bottom: 3px solid #294a54;
+  image-rendering: pixelated;
+}
+#village-walk { display: block; width: 100%; height: 100%; }
+.village-sign {
+  position: absolute; top: 16px; left: 18px;
+  padding: 6px 15px; border: 2px solid #edf0cb; border-radius: 6px;
+  color: #fff9dd; background: #315e50; box-shadow: 0 2px 0 #294c3d;
+  font: 700 16px/1.35 var(--pixel);
+}
+.homecoming-letter {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 20px; padding: 27px clamp(20px, 4vw, 44px) 30px;
+}
+.homecoming-letter h1 {
+  margin: 0; color: #173957;
+  font: 700 clamp(28px, 4.2vw, 46px)/1.28 var(--pixel);
+  letter-spacing: -.045em;
+}
+#walk-memory { margin: 10px 0 0; color: #42576b; line-height: 1.6; word-break: keep-all; }
+#enter-studio {
+  flex: none; padding: 13px 18px; border: 2px solid #76561b; border-radius: 10px;
+  background: #ffcf48; box-shadow: 0 3px 0 #b78a36; color: #382d17; font-weight: 750;
+}
+#enter-studio:hover { background: #ffdb6a; }
+#enter-studio span { margin-left: 5px; }
+@media (max-width: 680px) {
+  .homecoming-letter { display: block; padding: 21px 19px 24px; }
+  #enter-studio { margin-top: 18px; }
+  .village-sign { top: 12px; left: 12px; font-size: 14px; }
+  #walk-memory { min-height: 3.2em; }
+}

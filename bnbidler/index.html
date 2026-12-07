@@ -11,8 +11,9 @@
   <title>빌리지 코디룸 · 크아 키우기</title>
   <link rel="icon" type="image/png" sizes="180x180" href="./assets/ui/icon.png?v=2">
   <link rel="apple-touch-icon" href="./assets/ui/icon.png?v=2">
-  <link rel="stylesheet" href="./styles.css?v=3">
-  <script type="module" src="./app.js?v=2"></script>
+  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./homecoming.css?v=1">
+  <script type="module" src="./app.js?v=3"></script>
   <script type="module" src="./signup.js?v=1"></script>
 </head>
 <body>
@@ -25,11 +26,24 @@
   </header>
   <main id="top">
     <div class="wrap content">
-      <div class="intro">
+      <section id="homecoming" aria-labelledby="homecoming-title">
+        <div class="village-window">
+          <canvas id="village-walk" role="img" aria-label="배찌가 알록달록한 지붕을 지나 분수대에서 다오를 만나는 붐힐 골목"></canvas>
+          <span class="village-sign">붐힐마을</span>
+        </div>
+        <div class="homecoming-letter">
+          <div>
+            <h1 id="homecoming-title">오랜만이야, 붐힐.</h1>
+            <p id="walk-memory">학교 끝나면 제일 먼저 접속하던 그곳.</p>
+          </div>
+          <button id="enter-studio" type="button">내 캐릭터 만나러 가기 <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <div class="intro" id="studio-heading" hidden>
         <h1 id="hero-title">추억의 캐릭터를 찾아보세요!</h1>
         <p id="hero-subtitle">그때 그 닉네임으로, 빌리지에서 다시 만나!</p>
       </div>
-      <section class="studio panel" id="wizard" aria-labelledby="step-title">
+      <section class="studio panel" id="wizard" hidden aria-labelledby="step-title">
         <div class="preview-scene">
           <div class="preview-stars" aria-hidden="true">✦</div>
           <div class="preview-name"><canvas id="preview-rank" width="32" height="32" aria-hidden="true"></canvas><b id="preview-nick"></b></div>

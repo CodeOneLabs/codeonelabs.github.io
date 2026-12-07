@@ -1,3 +1,4 @@
+import { startVillageWalk } from './homecoming.js?v=1';
 import { catalog, defaultLook, loadArt, drawOption, drawPreviewAvatar, drawRank } from './avatar.js?v=2';
 import { createStage } from './stage.js?v=2';
 import { cleanLook, readSharedLook, prepareKakaoCard, shareKakaoLink, shareInstagram, copyLookLink, saveCard } from './share.js?v=2';
@@ -135,7 +136,27 @@ function showStep(focus = true) {
     if (target === nickname || target === level) target.select();
   }
 }
+let stopWalk;
+function leaveHomecoming() {
+  stopWalk?.();
+  stopWalk = undefined;
+  byId('homecoming').hidden = true;
+  byId('studio-heading').hidden = false;
+}
+
+byId('enter-studio').addEventListener('click', () => {
+  leaveHomecoming();
+  byId('wizard').hidden = false;
+  if (ready) {
+    showStep();
+    startAnimation();
+  } else {
+    byId('step-title').focus({preventScroll:true});
+  }
+});
+
 function showResult() {
+  leaveHomecoming();
   byId('wizard').hidden = true;
   byId('result').hidden = false;
   byId('hero-title').textContent = look.nickname + '의 빌리지';
@@ -282,13 +303,20 @@ window.addEventListener('hashchange', () => {
   const visit = readSharedLook();
   if (ready && visit) { look = visit; showResult(); }
 });
+if (shared) {
+  byId('homecoming').hidden = true;
+} else {
+  stopWalk = startVillageWalk(byId('village-walk'), byId('walk-memory'));
+}
 try {
   await loadArt();
   ready = true;
   if (readSharedLook()) { look = readSharedLook(); showResult(); }
-  else { showStep(false); startAnimation(); }
+  else if (!byId('wizard').hidden) { showStep(false); startAnimation(); }
+  else if (byId('homecoming').hidden) { byId('homecoming').hidden = false; stopWalk = startVillageWalk(byId('village-walk'), byId('walk-memory')); }
 } catch (error) {
   console.error(error);
+  if (byId('homecoming').hidden) { leaveHomecoming(); byId('wizard').hidden = false; }
   byId('wizard-error').hidden = false;
   byId('wizard-error').textContent = '캐릭터 이미지를 불러오지 못했어요. 새로고침해 주세요.';
 }
