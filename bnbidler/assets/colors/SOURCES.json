@@ -1,0 +1,86 @@
+{
+  "source": "https://github.com/NEXON-REPLAY/Boomhill-BnB/tree/a3a47b32be6beb228471cb601a27dd1fe7d97588",
+  "notes": "1P–8P are page labels for the original lobby team A–H ordering. They do not assert that in-game player number assigns team color. Clothing recoloring uses the native red actor art hue mask and preserves original lighting and static skin, hair, eyes. Source selector colors anchor target hue.",
+  "colors": [
+    {
+      "id": "p1",
+      "source": "2d/010_ui/Prepare__PRE_SelTeam-Basic00.png",
+      "sha256": "60ed2739a8fc11798b4aeeb900f5cae6b9822840d920f99074b451eeca707add",
+      "sample_pixel": [
+        15,
+        26
+      ],
+      "hex": "#fc0000"
+    },
+    {
+      "id": "p2",
+      "source": "2d/010_ui/Prepare__PRE_SelTeam-Basic01.png",
+      "sha256": "38be1130e908ee4fef444aae1f4ac5c9b8dfb36e89266594d22f2c24d440a59a",
+      "sample_pixel": [
+        15,
+        26
+      ],
+      "hex": "#ffc70f"
+    },
+    {
+      "id": "p3",
+      "source": "2d/010_ui/Prepare__PRE_SelTeam-Basic02.png",
+      "sha256": "d853eab544feeca16521ea35718c54c41bd64e78da715502d5eb5261f87a342d",
+      "sample_pixel": [
+        15,
+        26
+      ],
+      "hex": "#ff9500"
+    },
+    {
+      "id": "p4",
+      "source": "2d/010_ui/Prepare__PRE_SelTeam-Basic03.png",
+      "sha256": "1bcfb0c632e51c1c6f417bb9672af676dbd632405bc319a613d9a58724670c60",
+      "sample_pixel": [
+        15,
+        26
+      ],
+      "hex": "#7ac608"
+    },
+    {
+      "id": "p5",
+      "source": "2d/010_ui/Prepare__PRE_SelTeam-Basic04.png",
+      "sha256": "8feead1cb8b5720a0f98d58b3847466e2bbed27144d00d1372bc0e0f317c5b90",
+      "sample_pixel": [
+        15,
+        26
+      ],
+      "hex": "#00c4cc"
+    },
+    {
+      "id": "p6",
+      "source": "2d/010_ui/Prepare__PRE_SelTeam-Basic05.png",
+      "sha256": "7f023141a886fe6ea416b6f172fd4077e91b6f7f4fc2a6a3f102b475be995a80",
+      "sample_pixel": [
+        15,
+        26
+      ],
+      "hex": "#006eed"
+    },
+    {
+      "id": "p7",
+      "source": "2d/010_ui/Prepare__PRE_SelTeam-Basic06.png",
+      "sha256": "17a00c561f1fbd8b349a6d08ff8b5c5cfcdfe235c320c08bb31b032069904a99",
+      "sample_pixel": [
+        15,
+        26
+      ],
+      "hex": "#781ee6"
+    },
+    {
+      "id": "p8",
+      "source": "2d/010_ui/Prepare__PRE_SelTeam-Basic07.png",
+      "sha256": "9762a9b36e4835629ff46ee3166bbf9c5b5ef44c1f2574827adbd4961a45f7d5",
+      "sample_pixel": [
+        15,
+        26
+      ],
+      "hex": "#fb00a8"
+    }
+  ]
+}

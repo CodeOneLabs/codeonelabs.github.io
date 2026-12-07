@@ -1,0 +1,6 @@
+medals.png is a byte-for-byte copy of Assets/Resources/ClassicHud/Header/Medals.png.
+Each 16×16 cell is the original Crazy Arcade level badge for one level, laid out in 15 columns × 30 rows. The zero-based cell index equals level minus one. Cells run from top left, across each row, for levels 1 through 450.
+The repository source atlas was assembled from Docs/media/ReferenceSprites/Level/{001..450}.gif. Its provenance is recorded in Docs/media/ReferenceSprites/Level/SOURCE.json and Assets/Resources/ClassicHud/Header/SOURCES.txt.
+Atlas SHA256: 085fd047faaffd62b6966ebb5e95e77cf5de57f1b1020fa6d14b961effaec407
+The existing source note identifies the icons as original levels Beginner through God, 10 titles with 45 levels each. Labels in this web page use only Lv.N to avoid inventing per-frame official rank names.
+NEXON Korea Corporation artwork, used for this project's NEXON REPLAY derivative work.

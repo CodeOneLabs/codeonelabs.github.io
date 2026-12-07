@@ -1,0 +1,15 @@
+{
+  "notes": "Original 6-frame Speed Twinkle art, 30ms per frame. Repeated ground emissions make the selected walking-trail cosmetic readable in stationary previews and export photos. Page display name is 샤샤샥.",
+  "assets": [
+    {
+      "local": "swoosh.png",
+      "source": "https://raw.githubusercontent.com/NEXON-REPLAY/Boomhill-BnB/a3a47b32be6beb228471cb601a27dd1fe7d97588/2d/060_effect/MotionBlur__Speed_Twinkle01_Down.png",
+      "sha256": "3872b40939c42185b5b4f8f7cf27a28799e698121d70cbdbc289b6d82f4533ba"
+    },
+    {
+      "local": "swoosh.json",
+      "source": "https://raw.githubusercontent.com/NEXON-REPLAY/Boomhill-BnB/a3a47b32be6beb228471cb601a27dd1fe7d97588/2d/060_effect/MotionBlur__Speed_Twinkle01_Down.json",
+      "sha256": "884b5e12034553663e39a1ff7253b39c8e7ba0c32a53fbb1d904cd9d686e07ed"
+    }
+  ]
+}

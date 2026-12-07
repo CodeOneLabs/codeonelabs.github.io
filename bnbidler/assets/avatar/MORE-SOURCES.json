@@ -1,0 +1,68 @@
+[
+  {
+    "id": "uni",
+    "name": "우니",
+    "source": "Assets/Resources/ClassicActors/Characters/c02/Walk.png",
+    "sha256": "87d1954276560a15a6fb69bd9e2744fba7b0946c63535df198a8605a7123ac5a"
+  },
+  {
+    "id": "mos",
+    "name": "모스",
+    "source": "Assets/Resources/ClassicActors/Characters/c03/Walk.png",
+    "sha256": "eb09d52a5ad7464fea873521facdef7f67e1f1d02b7b9626a6a3217488abdaf1"
+  },
+  {
+    "id": "ethi",
+    "name": "에띠",
+    "source": "Assets/Resources/ClassicActors/Characters/c05/Walk.png",
+    "sha256": "428102985ea4939e5757244dbca6b147220f04eca1ba7819ff840068fd8bb799"
+  },
+  {
+    "id": "kephi",
+    "name": "케피",
+    "source": "Assets/Resources/ClassicActors/Characters/c07/Walk.png",
+    "sha256": "4fbe13c32d028bf9d4048564fabbcf37b0c0e0afca04b20a24f20e723e1de701"
+  },
+  {
+    "id": "cat-found",
+    "name": "고양이찾았다 물풍선",
+    "source": "Assets/Resources/BalloonSkins/cat-found/idle-strip.png",
+    "timing": "Assets/Resources/BalloonSkins/cat-found/idle.json",
+    "sha256": "d12b91c991bd3b34f83721e1903733e83802fe0bff0c61f6b1fc0e44a6442e64"
+  },
+  {
+    "id": "cat-look",
+    "name": "고양이찾아봐 물풍선",
+    "source": "Assets/Resources/BalloonSkins/cat-look/idle-strip.png",
+    "timing": "Assets/Resources/BalloonSkins/cat-look/idle.json",
+    "sha256": "76f1de7f5639e3be3634d529903fbdfa62405a7bf27f6ea922d5e627a57ec66d"
+  },
+  {
+    "id": "krreview-04",
+    "name": "사과 물풍선",
+    "source": "Assets/Resources/BalloonSkins/krreview-04/idle-strip.png",
+    "timing": "Assets/Resources/BalloonSkins/krreview-04/idle.json",
+    "sha256": "6cdda9d4b125e6d521789f1252727a9861ca1ce8ab34efc51c26f4da221efc28"
+  },
+  {
+    "id": "krreview-06",
+    "name": "하얀소 물풍선",
+    "source": "Assets/Resources/BalloonSkins/krreview-06/idle-strip.png",
+    "timing": "Assets/Resources/BalloonSkins/krreview-06/idle.json",
+    "sha256": "54b6cc27d996ef597ba9000a0e0a4ca3977bb3aa90d307e8628aabc35368abc8"
+  },
+  {
+    "id": "krreview-07",
+    "name": "부엉부엉 물풍선",
+    "source": "Assets/Resources/BalloonSkins/krreview-07/idle-strip.png",
+    "timing": "Assets/Resources/BalloonSkins/krreview-07/idle.json",
+    "sha256": "28edcd811352647d4d4aa78cfb06aab19500df4b301b25a384a2ff7f995fbe71"
+  },
+  {
+    "id": "krreview-09",
+    "name": "달콤딸기 물풍선",
+    "source": "Assets/Resources/BalloonSkins/krreview-09/idle-strip.png",
+    "timing": "Assets/Resources/BalloonSkins/krreview-09/idle.json",
+    "sha256": "ee722539813b1f5ea2e3718ce91de384d78fccfee3402e6737e6c56ae143e50e"
+  }
+]

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#193f83">
+  <meta name="description" content="크아 키우기 사전예약 오픈 예정. 그때 그 닉네임으로 캐릭터를 꾸미고 빌리지 광장에서 만나요.">
+  <meta property="og:title" content="크아 키우기 · 빌리지 코디룸">
+  <meta property="og:description" content="그때 그 닉네임으로, 빌리지에서 다시 만나!">
+  <meta property="og:type" content="website">
+  <title>빌리지 코디룸 · 크아 키우기</title>
+  <link rel="icon" type="image/png" sizes="180x180" href="./assets/ui/icon.png?v=2">
+  <link rel="apple-touch-icon" href="./assets/ui/icon.png?v=2">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="brand" aria-label="크아 키우기 처음으로"><img src="./assets/ui/logo.webp?v=2" alt="크아 키우기"></a>
+
+      <span class="status"><i aria-hidden="true"></i> 사전예약 오픈 예정</span>
+    </div>
+  </header>
+  <main id="top">
+    <div class="wrap content">
+      <div class="intro">
+        <h1 id="hero-title">추억의 캐릭터를 찾아보세요!</h1>
+        <p id="hero-subtitle">그때 그 닉네임으로, 빌리지에서 다시 만나!</p>
+      </div>
+      <section class="studio panel" id="wizard" aria-labelledby="step-title">
+        <div class="preview-scene">
+          <div class="preview-stars" aria-hidden="true">✦</div>
+          <div class="preview-name"><canvas id="preview-rank" width="32" height="32" aria-hidden="true"></canvas><b id="preview-nick"></b></div>
+          <canvas id="dressed" width="360" height="246" aria-label="현재 코디 미리보기"></canvas>
+          <div class="preview-ground" aria-hidden="true"></div>
+          <b id="model-name"></b>
+        </div>
+        <div class="studio-controls">
+          <div class="progress"><span id="step-label"></span><span id="step-count"></span></div>
+          <div class="track" aria-hidden="true"><div id="progress-fill"></div></div>
+          <h2 id="step-title" tabindex="-1">어떤 캐릭터였나요?</h2>
+          <div id="outfit-types" role="group" aria-label="코스튬 종류" hidden><button type="button" data-type="garment">의상</button><button type="button" data-type="costume">모자 · 장신구</button></div>
+          <div class="options" id="options" role="group" aria-labelledby="step-title"></div>
+          <div id="option-pages" hidden><button id="option-prev" type="button">‹ 이전 목록</button><span id="option-range"></span><button id="option-next" type="button">다음 목록 ›</button></div>
+          <form id="text-step" hidden>
+            <div id="nick-field" hidden><label for="nickname">닉네임</label><input id="nickname" type="text" spellcheck="false" autocomplete="off" placeholder="그때 그 닉네임" enterkeyhint="next"></div>
+            <div id="level-field" hidden><label for="level-number">레벨 (1~450)</label><div class="level-entry"><input id="level-number" type="number" min="1" max="450" step="1" required inputmode="numeric" enterkeyhint="done"><canvas id="live-rank" width="48" height="48" aria-label="입력한 레벨의 계급 배지"></canvas></div></div>
+            <button type="submit" hidden></button>
+          </form>
+          <div class="step-actions"><button type="button" id="back">이전</button><button type="button" id="next" disabled>다음 →</button></div>
+          <p id="wizard-error" role="alert" hidden></p>
+        </div>
+      </section>
+      <div id="result" hidden>
+        <section id="play" class="panel playground" aria-labelledby="play-title">
+          <div class="panel-head"><h2 id="play-title"><img src="./assets/stage/HouseBlue.png" alt="">빌리지 광장</h2><button id="reset" class="reset" type="button">광장 초기화 ↻</button></div>
+          <div class="map-wrap"><canvas id="village" tabindex="0" aria-label="빌리지 광장">WASD로 이동하고 스페이스바로 물풍선을 놓아요.</canvas></div>
+          <div class="controls"><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 이동 <span class="key-divider">/</span><kbd>Space</kbd> 물풍선 놓기</p><button id="edit-look" type="button">코디 다시 꾸미기</button></div>
+        </section>
+        <section class="share panel" id="share" aria-labelledby="share-title">
+          <div><h2 id="share-title">빌리지에서 찍은 내 사진</h2><p>지금 광장의 모습을 친구에게 보내보세요.</p></div>
+          <div class="share-actions">
+            <button type="button" id="kakao-open" aria-haspopup="dialog" class="kakao"><i class="bubble" aria-hidden="true"></i>카카오톡으로 사진 보내기</button>
+            <button type="button" data-share="instagram" class="instagram"><i class="camera" aria-hidden="true"></i>인스타그램</button>
+            <button type="button" data-share="save">사진 저장</button>
+            <button type="button" data-share="link">코디 링크 복사</button>
+          </div>
+        </section>
+      </div>
+      <noscript>캐릭터를 꾸미고 움직이려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><img src="./assets/share/replay.png" alt="NEXON REPLAY"><div><strong>REPLAY No. RL-26G-BH-PD9KZ-X</strong><p>본 콘텐츠는 ㈜넥슨코리아의 IP를 활용하여 제작된 2차 창작물이며, ㈜넥슨코리아의 공식적인 입장을 대변하지 않습니다.</p><p>© NEXON Korea Corp. &amp; MeMe Games.</p></div></div></footer>
+  <dialog id="kakao-dialog" aria-labelledby="kakao-title">
+    <form method="dialog"><button aria-label="닫기">×</button></form>
+    <h2 id="kakao-title">카카오톡으로 공유하기</h2>
+    <img id="kakao-preview" alt="카카오톡으로 보낼 내 코디 카드" hidden>
+    <p id="kakao-guide" role="status"></p>
+    <div class="kakao-actions">
+      <button id="kakao-send" type="button" disabled>코디 이미지 준비 중…</button>
+      <button id="kakao-save" type="button" hidden>이미지 저장</button>
+      <button id="kakao-link" type="button" hidden>코디 링크 공유</button>
+    </div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
