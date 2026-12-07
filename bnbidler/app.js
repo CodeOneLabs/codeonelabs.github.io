@@ -1,12 +1,11 @@
-import { catalog, defaultLook, loadArt, drawOption, drawAvatar, drawBalloon, drawEffect, drawRank } from './avatar.js';
-import { createStage } from './stage.js';
-import { cleanLook, readSharedLook, prepareKakaoCard, shareKakaoLink, shareInstagram, copyLookLink, saveCard } from './share.js';
+import { catalog, defaultLook, loadArt, drawOption, drawPreviewAvatar, drawRank } from './avatar.js?v=2';
+import { createStage } from './stage.js?v=2';
+import { cleanLook, readSharedLook, prepareKakaoCard, shareKakaoLink, shareInstagram, copyLookLink, saveCard } from './share.js?v=2';
 
 const steps = [
   { id:'character', label:'캐릭터', question:'어떤 캐릭터였나요?' },
   { id:'color', label:'색깔', question:'몇 P 색깔이었나요?' },
   { id:'costume', label:'코스튬', question:'어떤 옷을 입을까요?' },
-  { id:'balloon', label:'물풍선', question:'어떤 물풍선을 놓을까요?' },
   { id:'effect', label:'이펙트', question:'어떤 이펙트를 달까요?' },
   { id:'nickname', label:'닉네임', question:'그때 닉네임은 무엇이었나요?' },
   { id:'level', label:'레벨', question:'레벨은 몇인가요?' },
@@ -31,7 +30,6 @@ const preview = byId('dressed').getContext('2d');
 const rankPreview = byId('preview-rank').getContext('2d');
 const liveRank = byId('live-rank').getContext('2d');
 function pageSize() {
-  if (field() === 'balloon') return catalog.balloon.length;
   return field() === 'garment' ? 9 : 8;
 }
 const cardCanvas = () => byId('village');
@@ -53,15 +51,13 @@ function remember() {
 }
 function showPreview(time) {
   preview.clearRect(0, 0, 360, 246);
-  drawEffect(preview, look, 166, 216, 145, time);
-  drawAvatar(preview, look, 166, 216, 145);
-  drawBalloon(preview, look, 256, 219, 73, time);
+  drawPreviewAvatar(preview, look, 180, 216, 145, time);
 }
 function animate(time) {
   if (byId('wizard').hidden || document.hidden) return;
   showPreview(time / 1000);
   const category = field();
-  if (category === 'balloon' || category === 'effect') {
+  if (category === 'effect') {
     for (const button of byId('options').children) {
       drawOption(button.querySelector('canvas').getContext('2d'), category, button.dataset.id, look, time / 1000);
     }
@@ -91,7 +87,6 @@ function renderChoices() {
   const choosing = !['nickname','level'].includes(id);
   list.hidden = !choosing;
   list.classList.toggle('garments', id === 'garment');
-  list.classList.toggle('balloons', id === 'balloon');
   const items = choosing ? availableItems() : [];
   const begin = page * pageSize();
   byId('option-pages').hidden = items.length <= pageSize();

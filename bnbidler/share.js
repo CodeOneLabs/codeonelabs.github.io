@@ -1,6 +1,6 @@
-import { catalog, defaultLook, loadArt, drawAvatar, drawBalloon, drawEffect, normalizeColor } from './avatar.js';
+import { catalog, defaultLook, loadArt, drawAvatar, drawEffect, normalizeColor } from './avatar.js?v=2';
 
-const fields = ['character', 'color', 'garment', 'costume', 'balloon', 'effect', 'level'];
+const fields = ['character', 'color', 'garment', 'costume', 'effect', 'level'];
 const TITLE = '크아 키우기 · 나의 붐힐 캐릭터';
 const FONT = '"Gmarket Sans", "GmarketSans", "Apple SD Gothic Neo", sans-serif';
 const memories = [
@@ -147,7 +147,6 @@ export async function buildCard(value, stageCanvas) {
     ctx.fillRect(photo.x, photo.y, photo.size, photo.size);
     drawEffect(ctx, look, 472, 1228, 480, .86);
     drawAvatar(ctx, look, 472, 1228, 480);
-    drawBalloon(ctx, look, 795, 1240, 180, .36);
   }
   ctx.restore();
   writeText(ctx, look.nickname, 540, 1544, 880, 73, '#183b59', 'center', 800);

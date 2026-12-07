@@ -64,18 +64,6 @@ export const catalog = {
     {"id": "set-A0386-D0101", "name": "키세쓰 모자 + 도깨비검", "layers": ["CharDeco_A0386", "CharDeco_D0101"]},
     {"id": "set-A0222-D0018", "name": "만렙왕관 + 전투배낭", "layers": ["CharDeco_A0222", "CharDeco_D0018"]},
   ],
-  balloon: [
-    { id: 'classic', name: '기본 물풍선' },
-    { id: 'cat-paw', name: '냥이 물풍선' },
-    { id: 'capybara', name: '카피바라' },
-    { id: 'crunchy-ice', name: '사각사각 얼음' },
-    { id: 'cat-found', name: '고양이찾았다' },
-    { id: 'cat-look', name: '고양이찾아봐' },
-    { id: 'krreview-04', name: '사과' },
-    { id: 'krreview-06', name: '하얀소' },
-    { id: 'krreview-07', name: '부엉부엉' },
-    { id: 'krreview-09', name: '달콤딸기' },
-  ],
   effect: [
     { id: 'none', name: '기본' },
     { id: 'swoosh', name: '샤샤샥' },
@@ -90,7 +78,7 @@ export const catalog = {
 };
 
 export const defaultLook = {
-  character: 'bazzi', color: 'p1', costume: 'none', garment: 'none', balloon: 'classic',
+  character: 'bazzi', color: 'p1', costume: 'none', garment: 'none',
   effect: 'none', level: '1', nickname: '붐힐새내기',
 };
 
@@ -98,7 +86,6 @@ const images = new Map();
 const paintedSheets = new Map();
 let metadata;
 let loading;
-let swooshFrames;
 
 function imageFile(name, root = assetRoot) {
   return new Promise((resolve, reject) => {
@@ -117,13 +104,8 @@ export function loadArt() {
         if (!response.ok) throw new Error('캐릭터 정보를 불러오지 못했어요.');
         return response.json();
       }).then(data => { metadata = data; }),
-      ...['costumes', ...catalog.character.map(item => item.id), ...catalog.balloon.map(item => item.id)].map(name => imageFile(name)),
+      ...['costumes', ...catalog.character.map(item => item.id), 'classic'].map(name => imageFile(name)),
       imageFile('medals', new URL('./assets/ranks/', import.meta.url)),
-      imageFile('swoosh', new URL('./assets/effects/', import.meta.url)),
-      fetch(new URL('./assets/effects/swoosh.json', import.meta.url)).then(response => {
-        if (!response.ok) throw new Error('이펙트 정보를 불러오지 못했어요.');
-        return response.json();
-      }).then(data => { swooshFrames = data.frames; }),
     ]).catch(error => { loading = null; throw error; });
   }
   return loading;
@@ -187,7 +169,7 @@ export function drawAvatar(ctx, look, x, y, size, { direction = 'down', walk = 0
   if (!metadata) return;
   const character = selected('character', look.character).id;
   const row = Math.max(0, ['down', 'left', 'right', 'up'].indexOf(direction));
-  const frame = walk ? Math.floor(time * 9) % 5 : 0;
+  const frame = walk ? ((Math.floor(time * 9) % 5) + 5) % 5 : 0;
   const scale = size / metadata.characters[character].height;
   const left = x - 32 * scale;
   const top = y - 74 * scale;
@@ -206,10 +188,10 @@ export function drawAvatar(ctx, look, x, y, size, { direction = 'down', walk = 0
   ctx.restore();
 }
 
-/** Draw the selected animated water balloon, bottom centered at (x,y). */
-export function drawBalloon(ctx, look, x, y, size, time = 0) {
+/** Draw the basic animated water balloon, bottom centered at (x,y). */
+export function drawBalloon(ctx, x, y, size, time = 0) {
   if (!metadata) return;
-  const id = selected('balloon', look.balloon).id;
+  const id = 'classic';
   const animation = metadata.balloons[id];
   const duration = animation.durationsMs.reduce((sum, ms) => sum + ms, 0);
   let elapsed = ((time * 1000) % duration + duration) % duration;
@@ -228,34 +210,48 @@ export function drawBalloon(ctx, look, x, y, size, time = 0) {
   ctx.restore();
 }
 
-/** Ambient cosmetics. Coordinates match drawAvatar's feet and body height. */
-const trailDirection = { left:[1,0], right:[-1,0], up:[0,1], down:[0,-1] };
+// World and preview trails use the same spacing and fade.
+export const trailInterval = .065;
+export const trailLifetime = .24;
 
-export function drawEffect(ctx, look, x, y, size, time = 0, walkingDirection) {
-  const effect = selected('effect', look.effect).id;
-  if (effect === 'none') return;
+export function drawAfterimage(ctx, look, x, y, size, direction, poseTime, age) {
+  if (age < 0 || age >= trailLifetime) return;
   ctx.save();
-  if (effect === 'swoosh') {
-    if (swooshFrames && images.has('swoosh')) {
-      ctx.imageSmoothingEnabled = false;
-      const trail = trailDirection[walkingDirection];
-      for (let index = 0; index < 3; index++) {
-        const phase = ((time * 1.8 + index / 3) % 1 + 1) % 1;
-        const frame = swooshFrames[Math.floor(phase * swooshFrames.length)];
-        const width = size * .72;
-        const height = width * frame.h / frame.w;
-        const spread = (index % 2 ? -.17 : .17) * size;
-        const distance = (.3 + phase * .95) * size;
-        const px = trail ? x + trail[0] * distance + trail[1] * spread : x + (index % 2 ? -.53 : .48) * size;
-        const py = trail ? y + trail[1] * distance + trail[0] * spread - size * .13 : y - size * (.05 + phase * .32);
-        ctx.globalAlpha = .5 + Math.sin(phase * Math.PI) * .5;
-        ctx.drawImage(images.get('swoosh'), frame.x, frame.y, frame.w, frame.h,
-          px - width / 2, py - height / 2, width, height);
-      }
+  ctx.globalAlpha *= .45 * (1 - age / trailLifetime);
+  drawAvatar(ctx, look, x, y, size, { direction, walk: true, time: poseTime });
+  ctx.restore();
+}
+
+function previewPose(x, size, time) {
+  // Walk across the preview, then pause briefly before turning back.
+  const leg = 1.2;
+  const cycle = (time % (2 * leg) + 2 * leg) % (2 * leg);
+  const right = cycle < leg;
+  const progress = Math.min(1, (cycle % leg) / .8);
+  return { x: x + (right ? 1 : -1) * (progress - .5) * size * .7,
+    direction: right ? 'right' : 'left', walk: progress < 1, time };
+}
+
+export function drawPreviewAvatar(ctx, look, x, y, size, time) {
+  if (look.effect === 'swoosh') {
+    for (let i = Math.floor(trailLifetime / trailInterval); i >= 1; i--) {
+      const age = i * trailInterval;
+      const pose = previewPose(x, size, time - age);
+      if (pose.walk) drawAfterimage(ctx, look, pose.x, y, size, pose.direction, pose.time, age);
     }
-    ctx.restore();
-    return;
+    const pose = previewPose(x, size, time);
+    drawAvatar(ctx, look, pose.x, y, size, pose);
+  } else {
+    drawEffect(ctx, look, x, y, size, time);
+    drawAvatar(ctx, look, x, y, size);
   }
+}
+
+/** Ambient cosmetics. Coordinates match drawAvatar's feet and body height. */
+export function drawEffect(ctx, look, x, y, size, time = 0) {
+  const effect = selected('effect', look.effect).id;
+  if (effect === 'none' || effect === 'swoosh') return;
+  ctx.save();
   for (let index = 0; index < 7; index++) {
     const phase = ((time * .3 + index / 7) % 1 + 1) % 1;
     const px = x + Math.sin(index * 2.4 + time * .8) * size * .7;
@@ -316,16 +312,16 @@ export function drawOption(ctx, category, optionId, look = defaultLook, time = 0
     drawRank(ctx, choice, width / 2, height / 2, Math.min(width, height) * .68);
     return;
   }
-  if (category === 'balloon') {
-    drawBalloon(ctx, choice, width / 2, height * .91, height * .55, time);
-    return;
-  }
   if (category === 'color') {
     const size = Math.min(width, height) * .72;
     drawAvatar(ctx, choice, width / 2, height * .88, size);
     return;
   }
   const size = Math.min(width, height) * (category === 'effect' ? .59 : .63);
-  drawEffect(ctx, choice, width / 2, height * .88, size, time);
-  drawAvatar(ctx, choice, width / 2, height * .88, size);
+  if (category === 'effect') {
+    drawPreviewAvatar(ctx, choice, width / 2, height * .88, size, time);
+  } else {
+    drawEffect(ctx, choice, width / 2, height * .88, size, time);
+    drawAvatar(ctx, choice, width / 2, height * .88, size);
+  }
 }

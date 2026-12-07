@@ -40,6 +40,3 @@ main{flex:1}.wrap{width:min(1000px,calc(100% - 40px))}.content{padding-block:32p
 .options.garments{grid-template-columns:repeat(3,minmax(0,1fr))}.garments .option{flex-direction:row;justify-content:center;gap:3px;align-items:center;font-size:12px}.garments .option canvas{max-width:48%;width:48px}
 
 .intro .result-title{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:clamp(27px,4vw,42px);font-weight:800;overflow-wrap:anywhere}
-
-.options.balloons{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media(max-width:450px){.options.balloons{grid-template-columns:repeat(4,minmax(0,1fr))}}

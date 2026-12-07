@@ -1,4 +1,4 @@
-import { drawAvatar, drawBalloon, drawEffect, drawRank } from './avatar.js';
+import { drawAvatar, drawBalloon, drawEffect, drawRank, drawAfterimage, trailInterval, trailLifetime } from './avatar.js?v=2';
 
 const TILE = 48;
 const COLUMNS = 15;
@@ -37,7 +37,8 @@ export function createStage(canvas, getLook, onAction = () => {}) {
   let bombs = [];
   let bursts = [];
   let face = 'down';
-  let walking = 0;
+  let trail = [];
+  let lastTrail = -Infinity;
   let lastDrop = -Infinity;
   let lastFrame = 0;
   let elapsed = 0;
@@ -80,6 +81,8 @@ export function createStage(canvas, getLook, onAction = () => {}) {
     });
     player = cellCenter(7, 5);
     face = 'down';
+    trail = [];
+    lastTrail = -Infinity;
     bombs = [];
     bursts = [];
     lastDrop = -Infinity;
@@ -101,7 +104,7 @@ export function createStage(canvas, getLook, onAction = () => {}) {
     const x = Math.floor(player.x / TILE);
     const y = Math.floor(player.y / TILE);
     if (blocked(x, y) || bombs.some(bomb => bomb.x === x && bomb.y === y)) return false;
-    bombs.push({ x, y, planted: elapsed, look: { ...getLook() } });
+    bombs.push({ x, y, planted: elapsed });
     lastDrop = elapsed;
     onAction({ type: 'drop' });
     return true;
@@ -130,7 +133,7 @@ export function createStage(canvas, getLook, onAction = () => {}) {
         if (neighbor) chains.push(neighbor);
       }
     }
-    bursts.push({ cells, born: elapsed, look: bomb.look });
+    bursts.push({ cells, born: elapsed });
     chains.forEach(explode);
     onAction({ type: 'pop', count: broken });
   }
@@ -143,15 +146,16 @@ export function createStage(canvas, getLook, onAction = () => {}) {
       if (vector) { dx += vector[0]; dy += vector[1]; }
     }
     const distance = Math.hypot(dx, dy);
+    const startX = player.x;
+    const startY = player.y;
     if (distance) {
       face = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
       const vx = dx / distance * 135 * dt;
       const vy = dy / distance * 135 * dt;
       if (walkable(player.x + vx, player.y)) player.x += vx;
       if (walkable(player.x, player.y + vy)) player.y += vy;
-      walking += dt * 9;
     }
-    return distance > 0;
+    return startX !== player.x || startY !== player.y;
   }
 
   function sprite(name, x, y, width = TILE, height = width * (pictures[name]?.height || 40) / (pictures[name]?.width || 40)) {
@@ -217,12 +221,15 @@ export function createStage(canvas, getLook, onAction = () => {}) {
         context.beginPath();
         context.ellipse(player.x, feet - 3, 20, 7, 0, 0, Math.PI * 2);
         context.fill();
-        drawEffect(context, look, player.x, feet, 67, elapsed, moving ? face : undefined);
-        drawAvatar(context, look, player.x, feet, 67, { direction: face, walk: moving ? walking : 0, time: elapsed });
+        for (const pose of trail) {
+          drawAfterimage(context, look, pose.x, pose.y + 17, 67, pose.direction, pose.time, elapsed - pose.time);
+        }
+        drawEffect(context, look, player.x, feet, 67, elapsed);
+        drawAvatar(context, look, player.x, feet, 67, { direction: face, walk: moving, time: elapsed });
       } else if (object.bomb) {
         const bomb = object.bomb;
         const at = cellCenter(bomb.x, bomb.y);
-        drawBalloon(context, bomb.look, at.x, at.y + 12, 37, elapsed);
+        drawBalloon(context, at.x, at.y + 12, 37, elapsed);
       } else {
         const at = cellCenter(object.x, object.y);
         sprite(object.image, at.x, at.y + 23, TILE);
@@ -251,6 +258,11 @@ export function createStage(canvas, getLook, onAction = () => {}) {
     lastFrame = now;
     elapsed += dt;
     const moving = move(dt);
+    trail = trail.filter(pose => elapsed - pose.time < trailLifetime);
+    if (moving && getLook().effect === 'swoosh' && elapsed - lastTrail >= trailInterval) {
+      trail.push({ x: player.x, y: player.y, direction: face, time: elapsed });
+      lastTrail = elapsed;
+    }
     for (const bomb of [...bombs]) if (elapsed - bomb.planted >= 1.7) explode(bomb);
     bursts = bursts.filter(burst => elapsed - burst.born < .65);
     drawScene(moving);
