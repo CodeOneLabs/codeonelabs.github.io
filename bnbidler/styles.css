@@ -40,3 +40,21 @@ main{flex:1}.wrap{width:min(1000px,calc(100% - 40px))}.content{padding-block:32p
 .options.garments{grid-template-columns:repeat(3,minmax(0,1fr))}.garments .option{flex-direction:row;justify-content:center;gap:3px;align-items:center;font-size:12px}.garments .option canvas{max-width:48%;width:48px}
 
 .intro .result-title{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:clamp(27px,4vw,42px);font-weight:800;overflow-wrap:anywhere}
+
+.signup{margin-top:16px;padding:22px}
+.signup h2{font:700 21px/1.4 var(--pixel);letter-spacing:-.045em}
+.signup p{margin-top:7px;color:#516480;font-size:14px;line-height:1.65;word-break:keep-all}
+.signup fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}
+.signup label{font-size:14px;font-weight:700}
+.signup-entry{display:flex;gap:8px;margin-top:8px}
+.signup-entry input{min-width:0;flex:1;border:1.5px solid #8aa5c2;border-radius:8px;padding:11px 12px;background:#f7fbff;color:var(--ink);font-size:16px}
+.signup-entry button{border:2px solid #8b681e;border-radius:8px;padding:10px 15px;background:#ffcf43;font-weight:800;white-space:nowrap}
+.signup-consent{display:flex;align-items:flex-start;gap:8px;margin-top:15px;line-height:1.5}
+.signup-consent input{width:18px;height:18px;flex:none;margin:1px 0 0;accent-color:#275caa}
+.signup details{margin:9px 0 0 26px;font-size:13px;color:#516480}
+.signup summary{cursor:pointer}
+.signup details p{font-size:13px}
+#signup-message:empty{display:none}
+#signup-message[data-state=success]{color:#246136;font-weight:700}
+#signup-message[data-state=error]{color:#a43c26}
+@media(max-width:550px){.signup{padding:17px 14px}.signup h2{font-size:19px}.signup-entry{flex-direction:column}.signup-entry button{min-height:45px}}

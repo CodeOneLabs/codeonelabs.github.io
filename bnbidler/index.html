@@ -4,22 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#193f83">
-  <meta name="description" content="크아 키우기 사전예약 오픈 예정. 그때 그 닉네임으로 캐릭터를 꾸미고 빌리지 광장에서 만나요.">
+  <meta name="description" content="크아 키우기 사전예약 진행 중. 그때 그 닉네임으로 캐릭터를 꾸미고 빌리지 광장에서 만나요.">
   <meta property="og:title" content="크아 키우기 · 빌리지 코디룸">
   <meta property="og:description" content="그때 그 닉네임으로, 빌리지에서 다시 만나!">
   <meta property="og:type" content="website">
   <title>빌리지 코디룸 · 크아 키우기</title>
   <link rel="icon" type="image/png" sizes="180x180" href="./assets/ui/icon.png?v=2">
   <link rel="apple-touch-icon" href="./assets/ui/icon.png?v=2">
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=3">
   <script type="module" src="./app.js?v=2"></script>
+  <script type="module" src="./signup.js?v=1"></script>
 </head>
 <body>
   <header>
     <div class="wrap bar">
       <a href="#top" class="brand" aria-label="크아 키우기 처음으로"><img src="./assets/ui/logo.webp?v=2" alt="크아 키우기"></a>
 
-      <span class="status"><i aria-hidden="true"></i> 사전예약 오픈 예정</span>
+      <span class="status"><i aria-hidden="true"></i> 사전예약 진행 중</span>
     </div>
   </header>
   <main id="top">
@@ -57,6 +58,25 @@
           <div class="panel-head"><h2 id="play-title"><img src="./assets/stage/HouseBlue.png" alt="">빌리지 광장</h2><button id="reset" class="reset" type="button">광장 초기화 ↻</button></div>
           <div class="map-wrap"><canvas id="village" tabindex="0" aria-label="빌리지 광장">WASD로 이동하고 스페이스바로 물풍선을 놓아요.</canvas></div>
           <div class="controls"><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 이동 <span class="key-divider">/</span><kbd>Space</kbd> 물풍선 놓기</p><button id="edit-look" type="button">코디 다시 꾸미기</button></div>
+        </section>
+        <section class="signup panel" aria-labelledby="signup-title">
+          <h2 id="signup-title">사전예약 쿠폰 받기</h2>
+          <p>쿠폰을 받을 이메일을 남겨주세요. 준비되면 이메일로 보내드릴게요.</p>
+          <form id="signup-form" method="post">
+            <fieldset id="signup-fields" disabled>
+              <label for="signup-email">쿠폰을 받을 이메일 주소</label>
+              <div class="signup-entry">
+                <input id="signup-email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
+                <button type="submit">사전예약 신청하기</button>
+              </div>
+              <label class="signup-consent"><input id="signup-consent" type="checkbox" required> 이메일 수집·이용에 동의합니다.</label>
+              <details>
+                <summary>수집·이용 안내</summary>
+                <p>MeMe Games는 사전예약 쿠폰 발송을 위해 이메일 주소를 수집하고 쿠폰 발송 완료 시까지 보관합니다. 신청과 동의는 선택이며, 동의하지 않아도 코디와 빌리지를 이용할 수 있습니다.</p>
+              </details>
+            </fieldset>
+          </form>
+          <p id="signup-message" role="status" aria-live="polite" tabindex="-1"></p>
         </section>
         <section class="share panel" id="share" aria-labelledby="share-title">
           <div><h2 id="share-title">빌리지에서 찍은 내 사진</h2><p>지금 광장의 모습을 친구에게 보내보세요.</p></div>
