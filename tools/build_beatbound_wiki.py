@@ -503,7 +503,18 @@ const ra=document.querySelector('.reveal-all');if(ra)ra.onclick=()=>document.que
 """
 
 NAV = [("index.html", "nav.songs"), ("rating.html", "nav.rating"), ("stepup.html", "nav.stepup"), ("rules.html", "nav.rules"), ("gear.html", "nav.gear"), ("ranking.html", "nav.ranking")]
-LOGO = "".join(f'<i class="{"on" if c == "1" else ""}" style="--d:{i}"></i>' for i, c in enumerate("101010101"))
+def wiki_header(shared, base):
+    return (f'<link rel="stylesheet" href="{shared}studio-theme.css?v=1"></head><body>'
+            f'<header class="top"><div class="in">'
+            f'<a class="home" href="{shared}../../index.html"><img src="{shared}../../assets/meme-games.svg" alt="MeMe Games"></a>'
+            f'<a class="brand" href="{base}index.html">Beat Bound <b>Wiki</b></a>')
+
+
+def catalog_intro(songs, cities):
+    return (f'<div class="catalog-intro"><p class="eyebrow">Beat Bound Wiki</p>'
+            f'<h1>{t("index.title")}</h1><p class="lead">{t("index.lead", songs=songs, cities=cities)}</p>'
+            f'<div class="demo-link"><a href="songs/la1.html">{t("board.play")} →</a>'
+            f'<span>{t("index.demo")}</span></div></div></div>')
 
 
 def page(path, active, title, desc, body, script=""):
@@ -524,8 +535,8 @@ def page(path, active, title, desc, body, script=""):
             f'<link rel="alternate" hreflang="ko" href="{url_ko}"><link rel="alternate" hreflang="en" href="{url_en}">'
             f'<meta property="og:title" content="{e(title)} · {t("site")}"><meta property="og:description" content="{e(desc)}">'
             f'<link rel="icon" type="image/png" href="{shared}../../assets/beatbound-icon-128.png">'
-            f'<link rel="stylesheet" href="{shared}wiki.css?v={VERSION}"></head><body>'
-            f'<header class="top"><div class="in"><a class="brand" href="{base}index.html"><span class="logo">{LOGO}</span><span>BEAT<b>BOUND</b> WIKI</span></a>'
+            f'<link rel="stylesheet" href="{shared}wiki.css?v={VERSION}">'
+            f'{wiki_header(shared, base)}'
             f'<nav>{nav}</nav></div></header><main>{body}</main>'
             f'<footer><div class="in">{e(t("footer", date=BUILD_DATE))}</div></footer>'
             f'<script>window.BBL={labels}</script><script src="{shared}wiki.js?v={VERSION}" defer></script>{script}</body></html>\n')
@@ -744,12 +755,9 @@ def song_page(song, cities, ranks, courses_by_song, starters_by_song):
 def index_page(songs, cities):
     shared = "../" if LANG == "en" else ""
     la = next(s for s in songs if s["id"] == "la1")
-    body = [f'<div class="hero" style="--accent:{cities[la["city"]]["color"]}">',
+    body = [f'<div class="hero catalog" style="--accent:{cities[la["city"]]["color"]}">',
             board("la1", la["rows"], cities[la["city"]], shared, demo=True),
-            f'<div><p class="eyebrow">BeatBound Wiki</p><h1>{t("index.title")}</h1>'
-            f'<p style="font-size:17px">{t("index.hero")}</p>'
-            f'<p class="lead">{t("index.lead", songs=len(songs), cities=len(cities))}</p>'
-            f'<p class="small dim">↖ {t("index.demo")} · <a href="songs/la1.html">{t("board.play")} →</a></p></div></div>',
+            catalog_intro(len(songs), len(cities)),
             '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:34px">'
             f'<input class="search" id="q" type="search" placeholder="{t("index.search")}" aria-label="{t("index.search")}"></div>',
             f'<div class="filters" id="cities"><button class="on" data-c="">{t("index.all")}</button>']
