@@ -58,3 +58,5 @@ main{flex:1}.wrap{width:min(1000px,calc(100% - 40px))}.content{padding-block:32p
 #signup-message[data-state=success]{color:#246136;font-weight:700}
 #signup-message[data-state=error]{color:#a43c26}
 @media(max-width:550px){.signup{padding:17px 14px}.signup h2{font-size:19px}.signup-entry{flex-direction:column}.signup-entry button{min-height:45px}}
+
+.footer-inner a{color:#e0f6ff;text-decoration:underline;text-underline-offset:3px}
